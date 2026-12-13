@@ -1,0 +1,188 @@
+@media (max-width: 1279px) {
+  .site-header__inner { gap: 14px; }
+  .brand small { display: none; }
+  .main-nav { gap: 10px; }
+  .main-nav > a:not(.button) { font-size: 11px; }
+  .club-status { max-width: 170px; }
+  .header-cta { padding-inline: 14px; }
+  .hero__content { width: 72%; }
+  .notice { padding: 22px 18px; }
+  .notice h3 { font-size: 26px; }
+  .notice__discount { position: static; order: -1; margin-bottom: 8px; }
+  .quest-share { padding-right: 0; }
+  .quest-scroll.is-stamped .quest-result { padding-bottom: 100px; }
+}
+
+@media (max-width: 1100px) {
+  .site-header__inner { grid-template-columns: auto 1fr auto; }
+  .header-cta { display: none; }
+  .main-nav__cta { display: inline-flex; margin-left: 8px; padding: 10px 14px; font-size: 10px; }
+  .hero__castle { right: -14vw; width: 90vw; }
+  .hero__facts { grid-template-columns: 1fr 1.35fr 1.15fr; }
+  .fact-card > div { padding: 18px; }
+  .fact-card strong { font-size: 32px; }
+  .fact-card strong span { font-size: 21px; }
+  .fact-card--tavern strong { font-size: 23px; }
+  .fact-card p { font-size: 10px; }
+  .tariffs__lower { grid-template-columns: 1fr; }
+  .club-rules { display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px; }
+  .club-rules .panel-kicker { grid-column: 1 / -1; }
+  .club-rules ul { display: grid; grid-column: 2; grid-row: 2 / 4; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .club-rules li { padding: 0; border: 0; }
+  .cookie-zone { grid-column: 1; grid-row: 2; }
+  .quest-layout { grid-template-columns: 4fr 6fr; }
+  .rune-options--two { grid-template-columns: 1fr; }
+  .drink-card__front { padding: 22px; }
+  .drink-card h3 { font-size: 26px; }
+  .notice-board { grid-template-columns: 1fr 1fr; }
+  .notice--coworking { grid-row: span 2; }
+  .notice--birthday, .notice--review { transform: none; }
+  .contacts-top { grid-template-columns: 1fr; }
+  .contact-card { display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 30px; }
+  .contact-card__photo { grid-row: 1 / 7; height: 100%; min-height: 300px; margin: -24px 0 -24px -24px; }
+  .contact-card .panel-kicker { align-self: end; }
+  .contact-phone { font-size: 25px; }
+}
+
+@media (max-width: 900px) {
+  html { scroll-padding-top: 80px; }
+  .site-header { top: 8px; }
+  .site-header__inner { min-height: 64px; grid-template-columns: auto 1fr auto; padding: 8px 12px; background: rgba(15,20,17,.82); border-color: rgba(228,201,143,.14); backdrop-filter: blur(16px); }
+  .brand img { width: 38px; height: 38px; }
+  .brand strong { font-size: 20px; }
+  .club-status { justify-self: end; max-width: 180px; }
+  .menu-toggle { display: flex; width: 44px; height: 44px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; border: 1px solid var(--gold-700); border-radius: 50%; background: var(--ink-850); }
+  .menu-toggle span { width: 18px; height: 1px; background: var(--gold-300); transition: transform 220ms; }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .main-nav { position: fixed; top: 80px; right: var(--gutter); left: var(--gutter); display: flex; max-height: calc(100svh - 96px); flex-direction: column; align-items: stretch; gap: 2px; padding: 22px; overflow-y: auto; opacity: 0; transform: translateY(-12px); border: 1px solid var(--glass-border, rgba(228,201,143,.18)); border-radius: 20px; background: rgba(15,20,17,.98); box-shadow: var(--shadow-card); pointer-events: none; transition: opacity 240ms, transform 240ms var(--ease-out); }
+  .main-nav.is-open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .main-nav > a:not(.button) { padding: 12px 6px; border-bottom: 1px solid rgba(210,175,108,.1); color: var(--text-primary); font: 600 26px/1.2 var(--font-display); }
+  .main-nav__cta { margin: 16px 0 0; font-family: var(--font-ui); }
+  .main-nav .mobile-status { display: block; margin-bottom: 16px; padding: 12px; border: 1px solid rgba(210,175,108,.15); border-radius: 10px; color: var(--status-open); font-size: 11px; }
+  .hero__layout { padding-top: 130px; }
+  .hero__content { width: 82%; }
+  .hero__facts { grid-template-columns: 1fr 1fr; }
+  .fact-card--tavern { grid-column: 1 / -1; min-height: 150px; }
+  .hero__layout { padding-bottom: 420px; }
+  .pricing-grid { grid-template-columns: 1fr 1fr; }
+  .price-card--vip { grid-column: 1 / -1; min-height: 220px; }
+  .rpg-services { grid-template-columns: 1fr; }
+  .rpg-service { min-height: 0; }
+  .rpg-service > small { margin-top: 12px; }
+  .quest-layout { grid-template-columns: 1fr; }
+  .quest-photo { position: relative; top: auto; min-height: 400px; border-radius: 46% 46% 20px 20px / 30% 30% 20px 20px; }
+  .rune-options--two { grid-template-columns: repeat(2, 1fr); }
+  .menu-heading { grid-template-columns: 1fr; }
+  .takeaway-banner { min-height: 230px; }
+  .drink-grid { grid-template-columns: repeat(2, 1fr); }
+  .full-menu { grid-template-columns: 1fr; }
+  .team-heading { grid-template-columns: 1fr auto; }
+  .team-photo { width: 160px; }
+  .hero-deck__viewport { height: 430px; }
+  .hero-card { width: 240px; }
+  .hero-details { grid-template-columns: 1fr; gap: 12px; }
+  .journey-steps, .social-grid { grid-template-columns: 1fr; }
+  .journey-steps article { min-height: 0; }
+  .social-grid article { min-height: 200px; }
+}
+
+@media (max-width: 700px) {
+  :root { --gutter: 18px; --section-space: 72px; }
+  .section-heading { margin-bottom: 32px; }
+  .section-heading h2 { font-size: clamp(2.45rem, 12vw, 3.4rem); }
+  .club-status { max-width: 32px; }
+  .site-header__inner > .club-status > .club-status__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .hero { min-height: 0; }
+  .hero__layout { min-height: 0; padding-top: 122px; padding-bottom: 32px; }
+  .hero__content { width: 100%; }
+  .hero h1 { max-width: 13ch; font-size: clamp(3.1rem, 15vw, 4.6rem); }
+  .hero__lead { font-size: 15px; }
+  .hero__actions { flex-direction: column; align-items: stretch; }
+  .hero__actions .button { width: 100%; }
+  .hero__castle { right: -32%; bottom: auto; top: 32%; width: 145%; opacity: .5; }
+  .hero__scene::after { background: linear-gradient(90deg, rgba(11,14,13,.96), rgba(11,14,13,.45)), linear-gradient(0deg, var(--ink-950) 10%, transparent 70%); }
+  .hero__sparks { width: 70%; height: 560px; }
+  .hero__facts { position: relative; bottom: auto; grid-template-columns: 1fr; margin-top: 64px; }
+  .fact-card, .fact-card--tavern { grid-column: auto; min-height: 190px; }
+  .fact-card--years { min-height: 170px; }
+  .fact-card picture { height: 100%; }
+  .fact-card strong { font-size: 36px; }
+  .fact-card--tavern strong { font-size: 28px; }
+  .fact-card p { font-size: 11px; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .price-card { min-height: 230px; }
+  .price-card--vip { grid-column: auto; }
+  .alchemy-calculator { grid-template-columns: 1fr; }
+  .flasks { min-height: 310px; padding-top: 44px; }
+  .flask { width: 112px; }
+  .flask__body { height: 180px; }
+  .club-rules { display: block; }
+  .club-rules ul { display: block; }
+  .club-rules li { padding: 14px 0; border-bottom: 1px solid rgba(210,175,108,.14); }
+  .cookie-zone { justify-content: center; }
+  .section-heading--rpg { display: block; }
+  .rpg-rune { display: none; }
+  .quest-photo { min-height: 300px; }
+  .quest-scroll { padding: 24px 18px; }
+  .rune-options--two, .quest-fields { grid-template-columns: 1fr; }
+  .quest-fields__wide { grid-column: auto; }
+  .quest-seal { position: relative; right: auto; bottom: auto; width: 82px; height: 82px; margin: -80px 0 12px auto; }
+  .quest-seal img { width: 52px; }
+  .quest-scroll.is-stamped .quest-result { padding-bottom: 0; }
+  .quest-share { flex-direction: column; }
+  .quest-share .button { width: 100%; }
+  .takeaway-banner > div > span { font-size: 42px; }
+  .menu-tabs { display: flex; width: 100%; }
+  .menu-tabs button { flex: 1 0 auto; padding-inline: 18px; }
+  .drink-grid { display: flex; min-height: 500px; gap: 14px; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; }
+  .drink-card { width: 82vw; max-width: 360px; flex: 0 0 auto; scroll-snap-align: center; }
+  .full-menu__gallery { grid-template-columns: repeat(2, 1fr); }
+  .notice-board { grid-template-columns: 1fr; padding: 16px; border-width: 5px; }
+  .notice--coworking { grid-row: auto; }
+  .notice { transform: none; }
+  .notice picture img { height: 180px; }
+  .scratch-coupon { height: 170px; }
+  .team-heading { grid-template-columns: 1fr; }
+  .team-photo { display: none; }
+  .hero-deck { padding-top: 8px; }
+  .hero-deck__viewport { height: 370px; }
+  .hero-card { width: min(64vw, 260px); }
+  .hero-card.is-left { --card-x: clamp(-180px, -31vw, -104px); }
+  .hero-card.is-right { --card-x: clamp(104px, 31vw, 180px); }
+  .hero-card.is-left, .hero-card.is-right { --card-scale: .68; }
+  .hero-details { padding: 22px; }
+  .hero-details h3 { font-size: 25px; }
+  .hero-details blockquote { font-size: 19px; }
+  .contact-card { display: block; }
+  .contact-card__photo { height: 180px; min-height: 0; margin: -24px -24px 24px; }
+  .marauders-map { min-height: 350px; }
+  .marauders-map iframe { height: 350px; }
+  .map-route-link { bottom: 14px; left: 14px; }
+  .booking-options { grid-template-columns: 1fr; }
+  .booking-option { min-height: 84px; }
+  .final-cta { flex-direction: column; align-items: flex-start; }
+  .final-cta .button { width: 100%; }
+  .footer-bottom { flex-direction: column; gap: 0; }
+  .d20-dialog > h2 { font-size: 37px; }
+  .d20-stage { height: 210px; }
+  .d20-die { width: 170px; }
+  .d20-actions { flex-direction: column; }
+  .copy-toast { right: 16px; bottom: 16px; left: 16px; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .fact-card:hover img, .menu-page-preview:hover img { transform: none; }
+  .hero-card__glare { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .motion-ready .reveal, .motion-ready .reveal-item { opacity: 1; transform: none; }
+  .hero__castle, .hero__mist { transform: none; }
+  .hero__sparks, .hero-card__glare { display: none; }
+  .drink-card.is-flipped .drink-card__inner { transform: none; }
+  .drink-card.is-flipped .drink-card__front { visibility: hidden; }
+  .drink-card.is-flipped .drink-card__back { transform: none; }
+}

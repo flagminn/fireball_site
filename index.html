@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101513">
+  <meta name="description" content="Огненный Шар — настольный клуб-антикафе в замке в Уфе. 500+ игр, таверна, ролевые партии и мастера, которые объяснят правила.">
+  <title>Огненный Шар — настольный клуб в Уфе</title>
+  <link rel="icon" href="assets/images/logo-fireball.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/images/castle-exterior.avif" as="image" type="image/avif">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/menu-catalog.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/games-data.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/contacts.js"></script>
+  <script defer src="js/booking.js"></script>
+  <script defer src="js/d20.js"></script>
+  <script defer src="js/calculator.js"></script>
+  <script defer src="js/quest.js"></script>
+  <script defer src="js/menu-data.js"></script>
+  <script defer src="js/menu.js"></script>
+  <script defer src="js/scratch.js"></script>
+  <script defer src="js/team.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <div class="page-noise" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="site-header__inner container">
+      <a class="brand" href="#hero" aria-label="Огненный Шар — на главную">
+        <img src="assets/images/logo-fireball.svg" width="48" height="48" alt="">
+        <span><strong>Огненный Шар</strong><small>Настольный клуб · Уфа</small></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="#tariffs">Тарифы</a>
+        <a href="#rpg">Ролевые игры</a>
+        <a href="#menu">Меню</a>
+        <a href="#deals">Акции</a>
+        <a href="#team">Команда</a>
+        <a href="#contacts">Контакты</a>
+        <button class="button button--primary main-nav__cta" type="button" data-booking>Забронировать стол</button>
+      </nav>
+      <div class="club-status" role="status" aria-live="polite">
+        <span class="status-icon status-torch" aria-hidden="true">
+          <svg viewBox="0 0 32 40"><path class="torch-glow" d="M16 2C22 9 27 14 24 22c-2 6-14 7-18 1C1 16 10 11 16 2Z"/><path class="torch-flame torch-flame--back" d="M16 3c1 7 8 9 7 16-1 5-5 7-9 6-6-1-8-7-5-12 2 5 4 3 4 0 0-4 2-6 3-10Z"/><path class="torch-flame" d="M16 12c1 4 4 5 4 9 0 3-2 5-5 5s-5-2-5-5c0-4 4-5 6-9Z"/><path class="torch-stick" d="m13 25-2 13h7l-2-13Z"/></svg>
+        </span>
+        <span class="status-icon status-dragon" aria-hidden="true" hidden>
+          <svg viewBox="0 0 48 40"><g class="dragon-body"><path d="M9 29c-6-8 1-17 10-13 3-9 15-8 17 0 7 2 7 12 1 15H15c-3 0-5-1-6-2Z"/><path d="m14 16-5-9 11 6M30 12l5-8 3 12"/><path class="dragon-wing" d="M18 21c2-7 9-8 13-3-5-1-7 3-7 7"/><path class="dragon-eye" d="M31 22h4"/></g><g class="dragon-smoke"><path d="M41 9c5-4-3-5 1-9"/><path d="M35 6c4-3-2-4 1-6"/></g></svg>
+        </span>
+        <span class="club-status__text" id="club-status-text">Очаг горит! Ждём до 23:00</span>
+      </div>
+      <button class="button button--primary header-cta" type="button" data-booking>Забронировать стол</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="hero__scene" aria-hidden="true">
+        <div class="hero__sky"></div>
+        <picture class="hero__castle">
+          <source srcset="assets/images/castle-exterior.avif" type="image/avif">
+          <img src="assets/images/castle-exterior.webp" width="700" height="525" alt="" fetchpriority="high">
+        </picture>
+        <div class="hero__mist"></div>
+        <canvas class="hero__sparks"></canvas>
+      </div>
+      <div class="container hero__layout">
+        <div class="hero__content">
+          <p class="eyebrow">Настольный клуб-антикафе в Уфе · Менделеева, 160/5</p>
+          <h1 id="hero-heading">Эпицентр настольных <em>приключений Уфы</em> — в настоящем замке</h1>
+          <p class="hero__lead">Загляни в таверну, где за одним столом встречаются 500+ игр, ароматный кофе и мастера, готовые объяснить любые правила. Приходи своей компанией или найди новую — приключение начинается здесь.</p>
+          <div class="hero__actions">
+            <button class="button button--primary button--large button--magnetic" type="button" data-booking><span>Войти в таверну</span></button>
+            <button class="button button--secondary button--large" type="button" data-open-d20><span class="button__die">20</span> Бросить D20</button>
+            <button class="button button--secondary button--large invite-friend" type="button">Позвать друга</button>
+          </div>
+        </div>
+        <div class="hero__facts">
+          <article class="fact-card fact-card--years reveal-item">
+            <picture><source srcset="assets/images/game-hall.avif" type="image/avif"><img src="assets/images/game-hall.webp" width="808" height="430" alt="Игровой зал клуба" loading="eager"></picture>
+            <div><strong>10+ <span>лет в Уфе</span></strong><p>Больше десяти лет зажигаем азарт, знакомим людей с настолками и собираем за игровыми столами друзей.</p></div>
+          </article>
+          <article class="fact-card fact-card--games reveal-item">
+            <picture><source srcset="assets/images/boardgame-collection-640.avif 640w, assets/images/boardgame-collection-960.avif 960w, assets/images/boardgame-collection-1440.avif 1440w" sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 900px) 50vw, 540px" type="image/avif"><img src="assets/images/boardgame-collection-960.webp" srcset="assets/images/boardgame-collection-640.webp 640w, assets/images/boardgame-collection-960.webp 960w, assets/images/boardgame-collection-1440.webp 1440w" sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 900px) 50vw, 540px" width="960" height="640" alt="Открытая коллекция настольных игр" loading="eager"></picture>
+            <div><strong>500+ <span>настольных игр</span></strong><p>Самая большая открытая игротека в городе: от быстрых вечеринок до больших стратегий и ролевых историй.</p></div>
+          </article>
+          <article class="fact-card fact-card--tavern reveal-item">
+            <picture><source srcset="assets/images/bar-counter.avif" type="image/avif"><img src="assets/images/bar-counter.webp" width="456" height="456" alt="Таверна клуба" loading="eager"></picture>
+            <div><strong>Своя таверна и кофе</strong><p>Бельгийский шоколад, авторский кофе и чаи. Всё готовим сами — и со скидкой 20% упакуем с собой.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tariffs" id="tariffs" aria-labelledby="tariffs-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Всё прозрачно, как в хорошем зелье</p>
+          <h2 id="tariffs-title">Выбери, как оплатить приключение</h2>
+          <p>Короткая партия или игра до закрытия — посмотри, какой тариф выгоднее именно вам. Все цены указаны с человека.</p>
+        </div>
+        <div class="pricing-grid" id="pricing-grid">
+          <article class="price-card reveal-item"><span class="price-card__rune">01</span><h3>Поминутный · общий зал</h3><strong class="price">3 ₽<small>/мин</small></strong><p>Платишь только за игровое время. Подходит для короткого визита и пары быстрых партий.</p></article>
+          <article class="price-card price-card--gold reveal-item"><span class="price-card__rune">02</span><h3>Стоп-чек · общий зал</h3><strong class="price">550 ₽<small> на весь день</small></strong><p>Фиксируешь цену и спокойно играешь до конца дня: никаких мыслей о таймере.</p></article>
+          <article class="price-card price-card--vip reveal-item">
+            <picture><source srcset="assets/images/vip-room.avif" type="image/avif"><img src="assets/images/vip-room.webp" width="456" height="456" alt="ВИП-комната с отдельным игровым столом" loading="lazy"></picture>
+            <div><span class="price-card__rune">03</span><h3>ВИП-комната</h3><strong class="price">3,5 ₽<small>/мин</small></strong><p>Отдельное пространство для своей компании и все игры открытой игротеки.</p></div>
+          </article>
+        </div>
+        <p class="pricing-note">Общее правило: минимальная оплата — 1 час.</p>
+
+        <div class="tariffs__lower">
+          <div class="alchemy-calculator panel reveal">
+            <div class="calculator-controls">
+              <p class="panel-kicker">Калькулятор выгоды</p>
+              <h3>Сколько продлится ваша партия?</h3>
+              <label class="range-label" for="duration-range">Время в замке — <output id="duration-output" for="duration-range">3 ч 4 мин</output></label>
+              <input id="duration-range" type="range" min="30" max="720" step="1" value="184">
+              <div class="range-marks" aria-hidden="true"><span>30 мин</span><span>3 ч 4 мин</span><span>12 ч</span></div>
+              <label class="range-label" for="guests-range">Гостей за столом — <output id="guests-output" for="guests-range">2</output></label>
+              <input id="guests-range" type="range" min="1" max="13" step="1" value="2">
+              <div class="range-marks" aria-hidden="true"><span>1</span><span>13</span></div>
+              <div class="calculator-result" aria-live="polite">
+                <p id="calculator-hint">Стоп-чек выгоднее на 2 ₽ с человека — 4 ₽ для компании!</p>
+                <p id="calculator-note">Дальше цена стоп-чека не растёт — можно спокойно затягивать финал.</p>
+              </div>
+              <button class="button button--primary" type="button" data-booking>Забронировать стол</button>
+            </div>
+            <div class="flasks" aria-label="Сравнение стоимости тарифов">
+              <div class="flask-wrap flask--minute">
+                <span class="flask__badge">По минутам</span>
+                <div class="flask" aria-hidden="true"><div class="flask__neck"></div><div class="flask__body"><div class="flask__liquid"><span></span></div><i></i></div></div>
+                <strong id="minute-total">1 104 ₽</strong><span>Поминутный</span>
+              </div>
+              <div class="flask-wrap flask--stop is-winning">
+                <span class="flask__badge" id="stop-badge">Выгоднее на 4 ₽!</span>
+                <div class="flask" aria-hidden="true"><div class="flask__neck"></div><div class="flask__body"><div class="flask__liquid"><span></span></div><i></i></div></div>
+                <strong id="stop-total">1 100 ₽</strong><span>Стоп-чек</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="club-rules panel reveal" aria-label="Правила клуба">
+            <p class="panel-kicker">Правила замка</p>
+            <ul><li><strong>Бесплатное овсяное печенье</strong><span>Угощаем всех гостей.</span></li><li><strong>Можно со своей едой</strong><span>Приносите любимые закуски к партии.</span></li><li><strong>Со своими напитками нельзя</strong><span>За напитки отвечает наша таверна.</span></li></ul>
+            <div class="cookie-zone">
+              <button class="cookie-easter-egg" type="button" aria-label="Овсяное печенье. Нажми, чтобы откусить.">
+                <svg viewBox="0 0 160 160" aria-hidden="true"><defs><mask id="cookie-mask"><circle cx="80" cy="80" r="68" fill="white"/><circle class="cookie-bite cookie-bite--1" cx="139" cy="43" r="25" fill="black"/><circle class="cookie-bite cookie-bite--2" cx="141" cy="83" r="24" fill="black"/><circle class="cookie-bite cookie-bite--3" cx="123" cy="121" r="26" fill="black"/></mask></defs><g mask="url(#cookie-mask)"><circle cx="80" cy="80" r="68" fill="#b98042"/><circle cx="80" cy="80" r="59" fill="none" stroke="#d8a663" stroke-width="3" stroke-dasharray="3 8"/><g fill="#553522"><circle cx="52" cy="48" r="6"/><circle cx="95" cy="39" r="5"/><circle cx="107" cy="78" r="7"/><circle cx="64" cy="91" r="6"/><circle cx="42" cy="117" r="5"/><circle cx="89" cy="128" r="6"/><circle cx="35" cy="72" r="4"/></g></g></svg>
+                <span class="cookie-crumbs" aria-hidden="true"></span>
+              </button>
+              <p id="cookie-message" aria-live="polite">Овсяное печенье. Нажми, чтобы откусить.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section rpg" id="rpg" aria-labelledby="rpg-title">
+      <div class="container">
+        <div class="section-heading section-heading--rpg reveal"><div><p class="eyebrow">История ждёт своих героев</p><h2 id="rpg-title">Собери компанию. Остальное возьмёт на себя мастер</h2><p>Первая ролевая партия, камерное приключение для друзей или ведущий на большом игровом вечере — подберём формат под ваш опыт и настроение. Правила можно не знать: начнём с понятного введения и поможем на каждом ходу.</p></div><span class="rpg-rune" aria-hidden="true">20</span></div>
+        <div class="rpg-services" id="rpg-services"></div>
+        <div class="quest-layout">
+          <figure class="quest-photo reveal"><picture><source srcset="assets/images/dnd-session-640.avif 640w, assets/images/dnd-session-960.avif 960w, assets/images/dnd-session-1440.avif 1440w" sizes="(max-width: 900px) calc(100vw - 36px), 540px" type="image/avif"><img src="assets/images/dnd-session-960.webp" srcset="assets/images/dnd-session-640.webp 640w, assets/images/dnd-session-960.webp 960w, assets/images/dnd-session-1440.webp 1440w" sizes="(max-width: 900px) calc(100vw - 36px), 540px" width="960" height="640" alt="Ролевая партия с мастером в клубе" loading="lazy"></picture><figcaption>D&D · Зов Ктулху · Твоя история</figcaption></figure>
+          <form class="quest-scroll reveal" id="quest-form" novalidate>
+            <p class="panel-kicker">Конструктор заявки</p><h3>Лист будущего приключения</h3>
+            <fieldset><legend>1. Что готовим?</legend><div class="rune-options"><label><input type="radio" name="service" value="Ролевая партия" checked><span>Ролевая партия</span></label><label><input type="radio" name="service" value="Ведущий для компании в клубе"><span>Ведущий для компании в клубе</span></label><label><input type="radio" name="service" value="Выездной мастер"><span>Выездной мастер</span></label></div></fieldset>
+            <fieldset><legend>2. Какой у компании опыт?</legend><div class="rune-options rune-options--two"><label><input type="radio" name="experience" value="Первый контакт" checked><span><strong>Первый контакт</strong><small>Никто ещё не играл, хотим понятный старт</small></span></label><label><input type="radio" name="experience" value="Пара партий за плечами"><span><strong>Пара партий за плечами</strong><small>Основы знаем, хочется новой истории</small></span></label><label><input type="radio" name="experience" value="Опытная партия"><span><strong>Опытная партия</strong><small>Готовы к сложным решениям и глубокой игре</small></span></label><label><input type="radio" name="experience" value="Смешанная компания"><span><strong>Смешанная компания</strong><small>Есть и новички, и бывалые игроки</small></span></label></div></fieldset>
+            <fieldset><legend>3. Какой жанр зовёт?</legend><div class="rune-options"><label><input type="radio" name="genre" value="Героическое фэнтези · D&D" checked><span>Героическое фэнтези · D&D</span></label><label><input type="radio" name="genre" value="Мистика и расследование · Зов Ктулху"><span>Мистика и расследование · Зов Ктулху</span></label><label><input type="radio" name="genre" value="Довериться мастеру"><span>Довериться мастеру — предложит сюжет под компанию</span></label></div></fieldset>
+            <fieldset><legend>4. Где встречаемся?</legend><div class="rune-options rune-options--two"><label><input type="radio" name="format" value="В клубе" checked><span><strong>В клубе</strong><small>Замок на Менделеева, 160/5</small></span></label><label><input type="radio" name="format" value="На выезде"><span><strong>На выезде</strong><small>Ваша площадка в Уфе</small></span></label></div></fieldset>
+            <div class="quest-fields"><label>Дата<input type="date" name="date" required></label><label>Время<input type="time" name="time" required></label><label>Количество участников<input type="number" name="guests" min="1" max="50" value="4" required></label><label>Контакт для связи<input type="text" name="contact" autocomplete="tel" placeholder="Телефон или ник" required></label><label class="quest-fields__wide">Комментарий<textarea name="comment" rows="3" placeholder="Повод, пожелания или важные детали"></textarea></label></div>
+            <p class="form-error" id="quest-error" role="alert"></p>
+            <button class="button button--wax" type="submit">Скрепить печатью</button>
+            <div class="quest-seal" aria-hidden="true"><img src="assets/images/logo-fireball.svg" width="64" height="64" alt=""></div>
+            <div class="quest-result" id="quest-result" hidden><pre id="quest-text" tabindex="0"></pre><p id="quest-status" role="status"></p><div class="quest-share"><a class="button button--secondary" id="quest-telegram" href="#" target="_blank" rel="noopener">Отправить в Telegram</a><a class="button button--secondary" id="quest-vk" href="#" target="_blank" rel="noopener">Отправить во ВКонтакте</a></div></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tavern-menu" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="menu-heading"><div class="section-heading reveal"><p class="eyebrow">Здесь варят не только интриги</p><h2 id="menu-title">Напитки, достойные долгой кампании</h2><p>Мы сами придумываем и совершенствуем рецептуры: варим бельгийский шоколад, смешиваем чаи и лимонады, настраиваем авторский кофе. Выбери категорию и наведи на позицию, чтобы узнать её состав и КБЖУ.</p></div><aside class="takeaway-banner reveal"><picture><source srcset="assets/images/bar-counter.avif" type="image/avif"><img src="assets/images/bar-counter.webp" width="456" height="456" alt="" loading="lazy"></picture><div><span>−20%</span><h3>Скидка 20% на напитки с собой</h3><p>Возьми горячий бельгийский шоколад или кофе на прогулку по лесу рядом с замком.</p><button class="button button--primary" type="button" id="takeaway-button">Выбрать напиток с собой</button></div></aside></div>
+        <div class="full-menu reveal">
+          <div class="full-menu__heading"><p class="eyebrow">Древние свитки таверны</p><h3>Полное меню</h3></div>
+          <div class="menu-tabs" id="menu-tabs" role="tablist" aria-label="Категории меню"></div>
+          <p class="menu-tab-description" id="menu-tab-description"></p>
+          <div class="drink-grid menu-catalog" id="drink-grid" aria-live="polite"></div>
+          <p class="nutrition-note">Состав и КБЖУ показаны для выбранной порции. Значения ориентировочные; рецептура может незначительно меняться.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section deals" id="deals" aria-labelledby="deals-title">
+      <div class="container"><div class="section-heading reveal"><p class="eyebrow">Три повода заглянуть в замок</p><h2 id="deals-title">Выгодные квесты для своих</h2></div>
+        <div class="notice-board">
+          <article class="notice notice--coworking reveal-item"><span class="notice-pin" aria-hidden="true"></span><p class="notice__meta">ПН–ПТ · кроме праздничных дней</p><h3>Коворкинг по будням</h3><p>Работай, учись или играй в свои настолки в общем зале — время не оплачиваешь. Достаточно заказать один напиток из меню на человека. Бесплатный Wi-Fi уже в инвентаре.</p><strong class="notice__formula">1 гость = 1 напиток = время бесплатно.</strong><picture><source srcset="assets/images/game-hall.avif" type="image/avif"><img src="assets/images/game-hall.webp" width="808" height="430" alt="Общий зал для работы и игр" loading="lazy"></picture><button class="button button--ink" type="button" data-booking>Занять стол для работы</button></article>
+          <article class="notice notice--birthday reveal-item"><span class="notice-pin" aria-hidden="true"></span><span class="notice__discount">15%</span><p class="notice__meta">В день рождения, за 3 дня до и 3 дня после</p><h3>День рождения в замке</h3><p>Именинник получает скидку 15% на покупки в клубе, включая игры, и одно бесплатное посещение общей игровой зоны. На ВИП-комнату бесплатное посещение не распространяется.</p><p class="notice__conditions">Возьми паспорт или водительское удостоверение. Акция не суммируется с бонусной картой и другими скидками.</p><button class="button button--ink" type="button" data-booking>Забронировать праздник</button></article>
+          <article class="notice notice--review reveal-item"><span class="notice-pin" aria-hidden="true"></span><span class="notice__discount notice__discount--wax">20%</span><p class="notice__meta">Каждый вторник и четверг</p><h3>Отзыв зажигает скидку</h3><p>Расскажи об «Огненном Шаре» в 2ГИС или на Яндекс Картах и получи скидку 20% на стоп-чек.</p>
+            <div class="scratch-coupon" id="scratch-coupon"><div class="scratch-coupon__prize"><strong>Промокод: ОЧАГ20</strong><span>−20% на стоп-чек сегодня</span><small>Оставь отзыв и покажи его вместе с промокодом мастеру клуба.</small></div><canvas aria-label="Скретч-купон. Проведи курсором или пальцем, чтобы стереть серебро."></canvas><span class="scratch-coupon__label" aria-hidden="true">Сотри серебро —<br>под ним спрятана выгода.</span></div>
+            <p class="scratch-hint">Проведи курсором или пальцем по купону.</p><button class="scratch-reveal" id="scratch-reveal" type="button">Открыть купон</button><div class="review-links" hidden><a class="button button--ink" data-link="review2gis" href="#" target="_blank" rel="noopener">Оставить отзыв в 2ГИС</a><a class="button button--ink" data-link="reviewYandex" href="#" target="_blank" rel="noopener">Оставить отзыв на Яндекс Картах</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section team" id="team" aria-labelledby="team-title">
+      <div class="container"><div class="team-heading"><div class="section-heading reveal"><p class="eyebrow">За каждым хорошим вечером стоит своя партия</p><h2 id="team-title">Мастера, которые введут тебя в игру</h2><p>Подберём игру на подарок, распутаем сложные правила, соберём компанию и приготовим кофе. Можно прийти, ничего не зная о настолках, — разобраться вместе как раз наша работа.</p><p class="team-hint">Карты сменяются автоматически. Наведи на колоду, чтобы остановить её и рассмотреть героя.</p></div><figure class="team-photo reveal"><img src="assets/images/team-daniil-lada-arvid.webp" width="456" height="456" alt="Данил, Лада и Арвид — команда клуба" loading="lazy"></figure></div>
+        <div class="hero-deck" id="hero-deck" aria-label="Колода героев"></div>
+        <div class="hero-details" id="hero-details" aria-live="polite"><div><p class="eyebrow" id="hero-roles">Руководитель заведения · Ведущий</p><h3><span id="hero-name">Данил</span> · <span id="hero-title">Энергия «Шара»</span></h3></div><blockquote id="hero-quote">«Не бывает сложных правил. Бывает игра, которую мы ещё не объяснили за три минуты».</blockquote></div>
+        <button class="button button--primary team-cta" type="button" data-booking>Познакомиться за столом</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section contacts" id="contacts">
+    <div class="container"><div class="section-heading reveal"><p class="eyebrow">Координаты следующего приключения</p><h2>Очаг горит на Менделеева</h2></div>
+      <div class="contacts-top">
+        <div class="contact-card panel reveal"><picture class="contact-card__photo"><source srcset="assets/images/castle-exterior.avif" type="image/avif"><img src="assets/images/castle-exterior.webp" width="700" height="525" alt="Замок на Менделеева, 160/5" loading="lazy"></picture><p class="panel-kicker">Адрес</p><h3>Уфа, ул. Менделеева, 160/5,<br>4 этаж — в замке</h3><a class="contact-phone" href="tel:+79373518007">+7 (937) 351-80-07</a><button class="copy-phone" type="button">Нажми, чтобы скопировать</button><div class="schedule"><p><strong>ПН–ЧТ, ВС</strong><span>11:00–23:00</span></p><p><strong>ПТ–СБ</strong><span>11:00–00:00</span></p></div></div>
+        <div class="marauders-map reveal">
+          <iframe src="https://widgets.2gis.com/widget?type=firmsonmap&amp;options=%7B%22pos%22%3A%7B%22lat%22%3A54.737605%2C%22lon%22%3A56.030396%2C%22zoom%22%3A16%7D%2C%22opt%22%3A%7B%22city%22%3A%22ufa%22%7D%2C%22org%22%3A%2270000001006911150%22%7D" title="Огненный Шар на интерактивной карте 2ГИС" width="100%" height="450" loading="lazy"></iframe>
+          <a class="button button--secondary map-route-link" data-link="route" href="#" target="_blank" rel="noopener">Построить маршрут</a>
+        </div>
+      </div>
+      <div class="journey-steps"><article><span>01</span><h3>Найди замок</h3><p>Ориентир — здание по адресу Менделеева, 160/5.</p></article><article><span>02</span><h3>Поднимись на 4 этаж</h3><p>Там нас и ждут столы, игротека и таверна «Огненный Шар».</p></article><article><span>03</span><h3>Сделай первый ход</h3><p>Если вход или этаж не находится, позвони — мастер проведёт по маршруту.</p></article></div>
+      <p class="parking-note">Приезжаешь на машине? Строй маршрут до Менделеева, 160/5. Если нужна подсказка по въезду и парковке рядом, позвони перед поездкой — подскажем по обстановке.</p>
+      <div class="social-grid"><article><span class="social-icon">VK</span><h3>ВКонтакте</h3><p>Расписание открытых партий, запись, мероприятия и новости игротеки.</p><a class="button button--secondary" data-link="vk" href="#" target="_blank" rel="noopener">Записаться на партию во ВКонтакте</a></article><article><span class="social-icon">TG</span><h3>Telegram</h3><p>Новости клуба, новинки, конкурсы и общение с командой.</p><a class="button button--secondary" data-link="telegram" href="#" target="_blank" rel="noopener">Открыть Telegram</a></article><article><span class="social-icon">☎</span><h3>Телефон</h3><p>Бронирование стола, вопросы о наличии игр и помощь с дорогой.</p><a class="button button--secondary" href="tel:+79373518007">Позвонить в клуб</a></article></div>
+      <div class="final-cta"><img src="assets/images/logo-fireball.svg" width="72" height="72" alt="" loading="lazy"><h2>Твой стол в замке ждёт.</h2><button class="button button--primary button--large" type="button" data-booking>Забронировать приключение</button></div>
+      <div class="footer-bottom"><span>Огненный Шар · Настольный клуб · Уфа</span><a href="#top">Наверх ↑</a></div>
+    </div>
+  </footer>
+
+  <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть">×</button>
+    <p class="eyebrow">Выбери удобный способ связи</p>
+    <h2 id="booking-title">Забронировать стол</h2>
+    <p>Откроется диалог с клубом, а сообщение уже будет набрано.</p>
+    <div class="booking-options">
+      <a class="booking-option" id="booking-telegram" href="https://t.me/FIRE_BALL_UFA" target="_blank" rel="noopener"><span class="booking-option__icon">TG</span><span><strong>Telegram</strong><small>@FIRE_BALL_UFA</small></span></a>
+      <a class="booking-option" id="booking-vk" href="https://vk.ru/write-69671166" target="_blank" rel="noopener"><span class="booking-option__icon">VK</span><span><strong>ВКонтакте</strong><small>Личные сообщения сообщества</small></span></a>
+    </div>
+    <p class="booking-dialog__note">Проверь текст и нажми «Отправить» в выбранной соцсети.</p>
+  </dialog>
+
+  <dialog class="d20-dialog" id="d20-dialog" aria-labelledby="d20-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть">×</button>
+    <p class="eyebrow">Случайная игра из игротеки</p><h2 id="d20-title">Кубик судьбы выберет игру</h2><p>Доверь первый ход двадцатиграннику.</p>
+    <div class="d20-filters" id="d20-filters" aria-label="Фильтр игр"><button type="button" class="is-active" data-mood="all" aria-pressed="true">Любой вайб</button><button type="button" data-mood="fast" aria-pressed="false">Быстрый азарт</button><button type="button" data-mood="strategy" aria-pressed="false">Стратегия</button><button type="button" data-mood="party" aria-pressed="false">Для компании</button></div>
+    <div class="d20-stage" aria-hidden="true"><div class="d20-die"></div><div class="d20-flash"></div></div>
+    <div class="game-result" id="game-result" aria-live="polite" hidden><div class="game-card"><div class="game-card__inner"><div class="game-card__front"><strong id="game-roll">Выпало 20!</strong><h3 id="game-name"></h3><p id="game-vibe"></p><p id="game-meta" hidden></p></div><div class="game-card__back"><span>500+</span><p>Твоя игра ждёт за игровым столом.</p></div></div></div></div>
+    <div class="d20-actions"><button class="button button--primary" id="roll-d20" type="button">Бросить кубик</button><button class="button button--secondary" type="button" data-booking>Хочу за этот стол</button></div><small>Наличие коробки уточни у мастера — он поможет с правилами.</small>
+  </dialog>
+
+  <div class="copy-toast" role="status" aria-live="polite"></div>
+  <div class="spark-layer" aria-hidden="true"></div>
+</body>
+</html>
