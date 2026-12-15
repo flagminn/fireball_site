@@ -154,7 +154,13 @@ button:disabled, a[aria-disabled="true"] { cursor: not-allowed; opacity: .5; }
 .hero h1 { max-width: 12ch; font: 600 var(--text-hero)/.94 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
 .hero h1 em { color: var(--gold-300); font-weight: 500; }
 .hero__lead { max-width: 61ch; margin-top: 26px; color: var(--text-secondary); font-size: var(--text-base); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
+.hero-d20-trigger { display: flex; width: 124px; min-height: 132px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0; background: transparent; color: var(--gold-300); }
+.hero-d20-trigger__visual { display: grid; width: 112px; height: 104px; place-items: center; perspective: 600px; transition: transform 280ms var(--ease-spring); }
+.hero-d20-trigger .d20-die { width: 96px; }
+.hero-d20-trigger__label { font-size: 11px; font-weight: 800; letter-spacing: .04em; }
+.hero-d20-trigger:hover .hero-d20-trigger__visual { transform: translateY(-5px) rotate(-4deg); }
+.hero-d20-trigger:active .hero-d20-trigger__visual { transform: translateY(0) scale(.96); }
 .button--magnetic { will-change: transform; }
 .button--magnetic > span { pointer-events: none; }
 .hero__facts { position: absolute; right: 0; bottom: 42px; left: 0; display: grid; grid-template-columns: 3fr 5fr 4fr; gap: var(--grid-gap); }

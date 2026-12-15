@@ -1,10 +1,14 @@
 function initD20() {
-  const dialog = document.querySelector('#d20-dialog');
-  const die = dialog.querySelector('.d20-die');
-  const stage = dialog.querySelector('.d20-stage');
-  const rollButton = dialog.querySelector('#roll-d20');
-  const result = dialog.querySelector('#game-result');
-  const filters = [...dialog.querySelectorAll('[data-mood]')];
+  const scene = document.querySelector('#d20-travel');
+  const heroTrigger = document.querySelector('[data-roll-d20]');
+  const heroDie = heroTrigger.querySelector('.d20-die');
+  const die = scene.querySelector('.d20-die');
+  const stage = scene.querySelector('.d20-stage');
+  const hint = scene.querySelector('#d20-travel-hint');
+  const closeButton = scene.querySelector('.d20-travel__close');
+  const rollButton = scene.querySelector('#roll-d20');
+  const result = scene.querySelector('#game-result');
+  const filters = [...scene.querySelectorAll('[data-mood]')];
   const phi = (1 + Math.sqrt(5)) / 2;
   const radius = Math.sqrt(1 + phi * phi);
   const vertices = [
@@ -51,16 +55,17 @@ function initD20() {
   let restRotation = { x: -18, y: -28, z: -6 };
   let faceElements = [];
   let rollTimer;
+  let stageAnimation;
 
-  function renderDie() {
-    const size = die.clientWidth || 190;
+  function renderDie(target) {
+    const size = target.clientWidth || 190;
     const side = size / radius;
     const unit = side / 2;
     const height = side * Math.sqrt(3) / 2;
     const lightDirection = normalize([-0.45, -0.7, 1]);
     const fragment = document.createDocumentFragment();
 
-    faceElements = geometry.map((face, index) => {
+    const renderedFaces = geometry.map((face, index) => {
       const element = document.createElement('div');
       const label = document.createElement('span');
       const [a] = face.points;
@@ -77,13 +82,15 @@ function initD20() {
       element.style.width = `${side}px`;
       element.style.height = `${height}px`;
       element.style.transform = `matrix3d(${matrix.join(',')})`;
+      element.style.setProperty('--d20-number-size', `${Math.max(11, side * .23)}px`);
       element.style.setProperty('--face-color', `rgb(${color.join(',')})`);
       label.textContent = String(index + 1);
       element.append(label);
       fragment.append(element);
       return element;
     });
-    die.replaceChildren(fragment);
+    target.replaceChildren(fragment);
+    if (target === die) faceElements = renderedFaces;
   }
 
   function targetRotation(face) {
@@ -95,38 +102,94 @@ function initD20() {
     };
   }
 
-  document.querySelectorAll('[data-open-d20]').forEach((button) => {
-    button.addEventListener('click', () => {
-      dialog.showModal();
-      document.body.classList.add('is-locked');
-      renderDie();
-    });
-  });
+  function landingPosition() {
+    const size = stage.offsetWidth || 180;
+    const verticalPosition = window.innerWidth <= 700 ? .28 : .36;
+    return {
+      x: (window.innerWidth - size) / 2,
+      y: window.innerHeight * verticalPosition - size / 2,
+    };
+  }
 
-  window.addEventListener('resize', () => {
-    if (dialog.open && !rolling) renderDie();
-  });
+  function translate(x, y, scale = 1) {
+    return `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+  }
 
-  filters.forEach((button) => {
-    button.addEventListener('click', () => {
-      mood = button.dataset.mood;
-      filters.forEach((filter) => {
-        const active = filter === button;
-        filter.classList.toggle('is-active', active);
-        filter.setAttribute('aria-pressed', String(active));
-      });
-    });
-  });
+  function animateStage(origin) {
+    const end = landingPosition();
+    const endTransform = translate(end.x, end.y);
+    stage.style.transform = endTransform;
+    if (reducedMotion.matches) return;
 
-  rollButton.addEventListener('click', () => {
+    let keyframes;
+    if (origin) {
+      const size = stage.offsetWidth || 180;
+      const startX = origin.left + origin.width / 2 - size / 2;
+      const startY = origin.top + origin.height / 2 - size / 2;
+      const distance = end.x - startX;
+      const arc = Math.min(130, Math.abs(distance) * .16 + 56);
+      keyframes = [
+        { transform: translate(startX, startY, .55), offset: 0 },
+        { transform: translate(startX + distance * .38, Math.min(startY, end.y) - arc, .88), offset: .42 },
+        { transform: translate(startX + distance * .82, end.y + 32, 1.06), offset: .78 },
+        { transform: endTransform, offset: 1 },
+      ];
+    } else {
+      keyframes = [
+        { transform: endTransform },
+        { transform: translate(end.x, end.y - 24, .94), offset: .45 },
+        { transform: translate(end.x, end.y + 8, 1.03), offset: .78 },
+        { transform: endTransform },
+      ];
+    }
+    if (stageAnimation) stageAnimation.cancel();
+    stageAnimation = stage.animate(keyframes, { duration: 1600, easing: 'cubic-bezier(.22,.61,.36,1)' });
+    stageAnimation.onfinish = () => {
+      stage.style.transform = endTransform;
+      stageAnimation = null;
+    };
+  }
+
+  function closeScene(returnFocus = true) {
+    clearTimeout(rollTimer);
+    if (stageAnimation) {
+      stageAnimation.cancel();
+      stageAnimation = null;
+    }
+    rolling = false;
+    scene.hidden = true;
+    scene.classList.remove('has-result');
+    result.hidden = true;
+    die.classList.remove('is-rolling');
+    heroTrigger.classList.remove('is-away');
+    heroTrigger.disabled = false;
+    if (displayedRoll === null) displayedRoll = 20;
+    renderDie(heroDie);
+    if (returnFocus) heroTrigger.focus({ preventScroll: true });
+  }
+
+  function startRoll(initial) {
     if (rolling) return;
     rolling = true;
     displayedRoll = null;
     rollButton.disabled = true;
     result.hidden = true;
     result.classList.remove('is-new');
+    scene.classList.remove('has-result');
+    hint.hidden = false;
+    hint.textContent = initial ? 'Кубик судьбы выбирает игру…' : 'Кубик снова в воздухе…';
     stage.classList.remove('is-critical');
     faceElements.forEach((face) => face.classList.remove('is-current'));
+
+    let origin;
+    if (initial) {
+      origin = heroDie.getBoundingClientRect();
+      scene.hidden = false;
+      heroTrigger.classList.add('is-away');
+      heroTrigger.disabled = true;
+      renderDie(die);
+    }
+    animateStage(origin);
 
     const matchingGames = mood === 'all' ? games : games.filter((game) => game.moods.includes(mood));
     const available = matchingGames.length ? matchingGames : games;
@@ -152,35 +215,58 @@ function initD20() {
       Object.entries(target).forEach(([axis, value]) => die.style.setProperty(`--d20-rest-${axis}`, `${value}deg`));
       die.classList.remove('is-rolling');
       displayedRoll = roll;
-      dialog.querySelector('#game-roll').textContent = `Выпало ${roll}!`;
-      dialog.querySelector('#game-name').textContent = `Твоя игра — «${game.name}».`;
-      dialog.querySelector('#game-vibe').textContent = `Вайб партии: ${game.vibe}${/[.!?…]$/.test(game.vibe) ? '' : '.'}`;
+      scene.querySelector('#game-roll').textContent = `Выпало ${roll}!`;
+      scene.querySelector('#game-name').textContent = `Твоя игра — «${game.name}».`;
+      scene.querySelector('#game-vibe').textContent = `Вайб партии: ${game.vibe}${/[.!?…]$/.test(game.vibe) ? '' : '.'}`;
       const meta = [
         game.players && `Игроки: ${game.players}`,
         game.time && `Время: ${game.time} мин`,
         game.age && `Возраст: ${game.age}`,
       ].filter(Boolean);
-      const metaElement = dialog.querySelector('#game-meta');
+      const metaElement = scene.querySelector('#game-meta');
       metaElement.textContent = meta.join(' · ');
       metaElement.hidden = !meta.length;
+      hint.hidden = true;
       result.hidden = false;
+      scene.classList.add('has-result');
       void result.offsetWidth;
       result.classList.add('is-new');
       if (roll === 20) {
         stage.classList.add('is-critical');
         sparkBurst(die, 12);
       }
-      rollButton.textContent = 'Бросить ещё раз';
       rollButton.disabled = false;
+      rollButton.focus({ preventScroll: true });
       rolling = false;
     }, duration);
+  }
+
+  renderDie(heroDie);
+  heroTrigger.addEventListener('click', () => startRoll(true));
+  rollButton.addEventListener('click', () => startRoll(false));
+  closeButton.addEventListener('click', () => closeScene());
+  scene.querySelector('[data-booking]').addEventListener('click', () => closeScene(false));
+
+  window.addEventListener('resize', () => {
+    renderDie(heroDie);
+    if (scene.hidden || rolling) return;
+    renderDie(die);
+    const end = landingPosition();
+    stage.style.transform = translate(end.x, end.y);
   });
 
-  dialog.addEventListener('close', () => {
-    clearTimeout(rollTimer);
-    rolling = false;
-    rollButton.disabled = false;
-    die.classList.remove('is-rolling');
-    document.body.classList.remove('is-locked');
+  filters.forEach((button) => {
+    button.addEventListener('click', () => {
+      mood = button.dataset.mood;
+      filters.forEach((filter) => {
+        const active = filter === button;
+        filter.classList.toggle('is-active', active);
+        filter.setAttribute('aria-pressed', String(active));
+      });
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !scene.hidden) closeScene();
   });
 }

@@ -13,6 +13,7 @@
   <link rel="preload" href="assets/images/castle-exterior.avif" as="image" type="image/avif">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/showcase.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/menu-catalog.css">
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -29,6 +30,8 @@
   <script defer src="js/menu.js"></script>
   <script defer src="js/scratch.js"></script>
   <script defer src="js/team.js"></script>
+  <script defer src="js/showcase-data.js"></script>
+  <script defer src="js/showcase.js"></script>
   <script defer src="js/effects.js"></script>
   <script defer src="js/main.js"></script>
 </head>
@@ -83,7 +86,10 @@
           <p class="hero__lead">Загляни в таверну, где за одним столом встречаются 500+ игр, ароматный кофе и мастера, готовые объяснить любые правила. Приходи своей компанией или найди новую — приключение начинается здесь.</p>
           <div class="hero__actions">
             <button class="button button--primary button--large button--magnetic" type="button" data-booking><span>Войти в таверну</span></button>
-            <button class="button button--secondary button--large" type="button" data-open-d20><span class="button__die">20</span> Бросить D20</button>
+            <button class="hero-d20-trigger" type="button" data-roll-d20 aria-label="Бросить двадцатигранник и подобрать игру">
+              <span class="hero-d20-trigger__visual" aria-hidden="true"><span class="d20-die"></span></span>
+              <span class="hero-d20-trigger__label">Бросить D20</span>
+            </button>
             <button class="button button--secondary button--large invite-friend" type="button">Позвать друга</button>
           </div>
         </div>
@@ -100,6 +106,23 @@
             <picture><source srcset="assets/images/bar-counter.avif" type="image/avif"><img src="assets/images/bar-counter.webp" width="456" height="456" alt="Таверна клуба" loading="eager"></picture>
             <div><strong>Своя таверна и кофе</strong><p>Бельгийский шоколад, авторский кофе и чаи. Всё готовим сами — и со скидкой 20% упакуем с собой.</p></div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section week-games" id="week-games" aria-labelledby="week-games-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Свежие объявления на доске таверны</p>
+          <h2 id="week-games-title">Игры на этой неделе</h2>
+          <p>Выбирайте вечер и присоединяйтесь к приключению. Нажмите на афишу, чтобы рассмотреть детали и описание игры.</p>
+        </div>
+        <div class="week-board reveal">
+          <div class="week-board__grid" id="week-games-grid"></div>
+        </div>
+        <div class="week-games__footer">
+          <p>Актуальное расписание и свободные места уточняйте у мастеров клуба.</p>
+          <button class="button button--primary" type="button" data-booking>Записаться на игру</button>
         </div>
       </div>
     </section>
@@ -222,6 +245,73 @@
         <button class="button button--primary team-cta" type="button" data-booking>Познакомиться за столом</button>
       </div>
     </section>
+
+    <section class="club-gallery" id="gallery" aria-labelledby="gallery-title" aria-roledescription="карусель">
+      <div class="club-gallery__slides" id="gallery-slides"></div>
+      <div class="club-gallery__shade" aria-hidden="true"></div>
+      <div class="container club-gallery__content">
+        <p class="eyebrow">За дверями замка</p>
+        <h2 id="gallery-title">Внутри Огненного Шара</h2>
+        <p>Игровые столы, полки с приключениями и компании, которые собираются здесь снова и снова.</p>
+      </div>
+      <div class="container club-gallery__controls" aria-label="Управление фотогалереей">
+        <div class="club-gallery__counter"><strong id="gallery-current">01</strong> / <span id="gallery-total">13</span></div>
+        <div class="club-gallery__dots" id="gallery-dots" aria-label="Выбор фотографии"></div>
+        <div class="club-gallery__buttons">
+          <button class="club-gallery__toggle" type="button" data-gallery-toggle aria-pressed="false">Пауза</button>
+          <button class="club-gallery__arrow" type="button" data-gallery-prev aria-label="Предыдущая фотография">←</button>
+          <button class="club-gallery__arrow" type="button" data-gallery-next aria-label="Следующая фотография">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Летопись впечатлений гостей</p>
+          <h2 id="reviews-title">Что говорят о Шаре</h2>
+          <p>Отзывы посетителей на Яндекс Картах и в 2ГИС. В виджете ниже показывается актуальная лента Яндекса.</p>
+        </div>
+        <div class="reviews-layout">
+          <article class="review-panel review-panel--yandex reveal">
+            <div class="review-panel__heading">
+              <span class="review-panel__logo" aria-hidden="true">Я</span>
+              <div><h3>Яндекс Карты</h3><p>Автоматически обновляемые отзывы гостей</p></div>
+            </div>
+            <div class="review-widget">
+              <iframe src="https://yandex.ru/maps-reviews-widget/20532542248?comments" title="Отзывы об Огненном Шаре на Яндекс Картах" loading="lazy"></iframe>
+            </div>
+            <a class="button button--secondary review-panel__link" data-link="reviewYandex" href="#" target="_blank" rel="noopener">Открыть все отзывы</a>
+          </article>
+          <article class="review-panel review-panel--2gis reveal">
+            <div class="review-panel__heading">
+              <span class="review-panel__logo" aria-hidden="true">2ГИС</span>
+              <div><h3>2ГИС</h3><p>Официальная страница клуба</p></div>
+            </div>
+            <div class="review-2gis-message">
+              <span>Впечатления гостей</span>
+              <blockquote>Истории вечеров, партий и встреч в замке</blockquote>
+              <p>Читайте актуальные отзывы, смотрите оценки и делитесь собственными впечатлениями на странице «Огненного Шара» в 2ГИС.</p>
+            </div>
+            <div class="review-panel__actions">
+              <a class="button button--primary" data-link="review2gis" href="#" target="_blank" rel="noopener">Читать отзывы в 2ГИС</a>
+              <a class="button button--secondary" data-link="review2gis" href="#" target="_blank" rel="noopener">Оставить отзыв</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Книга правил</p>
+          <h2 id="faq-title">Частые вопросы искателей</h2>
+          <p>Всё о первом визите, тарифах, таверне и ролевых приключениях. Нажмите на вопрос, чтобы открыть ответ.</p>
+        </div>
+        <div class="faq-chapters" id="faq-chapters"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="section contacts" id="contacts">
@@ -253,13 +343,25 @@
     <p class="booking-dialog__note">Проверь текст и нажми «Отправить» в выбранной соцсети.</p>
   </dialog>
 
-  <dialog class="d20-dialog" id="d20-dialog" aria-labelledby="d20-title">
-    <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть">×</button>
-    <p class="eyebrow">Случайная игра из игротеки</p><h2 id="d20-title">Кубик судьбы выберет игру</h2><p>Доверь первый ход двадцатиграннику.</p>
-    <div class="d20-filters" id="d20-filters" aria-label="Фильтр игр"><button type="button" class="is-active" data-mood="all" aria-pressed="true">Любой вайб</button><button type="button" data-mood="fast" aria-pressed="false">Быстрый азарт</button><button type="button" data-mood="strategy" aria-pressed="false">Стратегия</button><button type="button" data-mood="party" aria-pressed="false">Для компании</button></div>
+  <div class="d20-travel" id="d20-travel" hidden>
+    <button class="d20-travel__close" type="button" aria-label="Закрыть результат броска">×</button>
+    <p class="d20-travel__hint" id="d20-travel-hint" aria-hidden="true">Кубик судьбы выбирает игру…</p>
     <div class="d20-stage" aria-hidden="true"><div class="d20-die"></div><div class="d20-flash"></div></div>
-    <div class="game-result" id="game-result" aria-live="polite" hidden><div class="game-card"><div class="game-card__inner"><div class="game-card__front"><strong id="game-roll">Выпало 20!</strong><h3 id="game-name"></h3><p id="game-vibe"></p><p id="game-meta" hidden></p></div><div class="game-card__back"><span>500+</span><p>Твоя игра ждёт за игровым столом.</p></div></div></div></div>
-    <div class="d20-actions"><button class="button button--primary" id="roll-d20" type="button">Бросить кубик</button><button class="button button--secondary" type="button" data-booking>Хочу за этот стол</button></div><small>Наличие коробки уточни у мастера — он поможет с правилами.</small>
+    <section class="d20-inline-result" id="game-result" aria-label="Результат броска" aria-live="polite" hidden>
+      <p class="eyebrow">Случайная игра из игротеки</p>
+      <strong class="d20-inline-result__roll" id="game-roll">Выпало 20!</strong>
+      <h2 id="game-name"></h2>
+      <p id="game-vibe"></p>
+      <p class="d20-inline-result__meta" id="game-meta" hidden></p>
+      <div class="d20-filters" id="d20-filters" aria-label="Фильтр игр для следующего броска"><button type="button" class="is-active" data-mood="all" aria-pressed="true">Любой вайб</button><button type="button" data-mood="fast" aria-pressed="false">Быстрый азарт</button><button type="button" data-mood="strategy" aria-pressed="false">Стратегия</button><button type="button" data-mood="party" aria-pressed="false">Для компании</button></div>
+      <div class="d20-actions"><button class="button button--primary" id="roll-d20" type="button">Бросить ещё раз</button><button class="button button--secondary" type="button" data-booking>Хочу за этот стол</button></div>
+      <small>Наличие коробки уточни у мастера — он поможет с правилами.</small>
+    </section>
+  </div>
+
+  <dialog class="poster-lightbox" id="poster-dialog" aria-label="Афиша игры недели">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть афишу">×</button>
+    <img src="assets/images/week-games/week-01.webp" width="1080" height="1080" alt="">
   </dialog>
 
   <div class="copy-toast" role="status" aria-live="polite"></div>

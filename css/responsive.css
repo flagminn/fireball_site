@@ -164,10 +164,14 @@
   .final-cta { flex-direction: column; align-items: flex-start; }
   .final-cta .button { width: 100%; }
   .footer-bottom { flex-direction: column; gap: 0; }
-  .d20-dialog > h2 { font-size: 37px; }
-  .d20-stage { height: 210px; }
-  .d20-die { width: 170px; }
+  .d20-travel .d20-stage, .d20-travel .d20-die { width: 130px; }
+  .d20-travel .d20-stage { height: 130px; }
+  .d20-travel__close { top: 84px; right: 16px; }
+  .d20-travel__hint { top: calc(28svh + 86px); font-size: 19px; }
+  .d20-inline-result { top: calc(28svh + 82px); max-height: calc(72svh - 100px); padding: 20px 18px; }
+  .d20-inline-result .d20-filters { justify-content: flex-start; }
   .d20-actions { flex-direction: column; }
+  .d20-actions .button { width: 100%; }
   .copy-toast { right: 16px; bottom: 16px; left: 16px; }
 }
 

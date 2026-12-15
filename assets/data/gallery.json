@@ -1,0 +1,93 @@
+[
+  {
+    "base": "assets/images/gallery/club-01",
+    "width": 1920,
+    "height": 1280,
+    "alt": "Атмосфера клуба «Огненный Шар» — фотография 1",
+    "version": "5979090193be"
+  },
+  {
+    "base": "assets/images/gallery/club-02",
+    "width": 1280,
+    "height": 1920,
+    "alt": "Атмосфера клуба «Огненный Шар» — фотография 2",
+    "version": "aad6c082b8b2"
+  },
+  {
+    "base": "assets/images/gallery/club-03",
+    "width": 1920,
+    "height": 1280,
+    "alt": "Атмосфера клуба «Огненный Шар» — фотография 3",
+    "version": "599850441d9f"
+  },
+  {
+    "base": "assets/images/gallery/club-04",
+    "width": 1920,
+    "height": 980,
+    "alt": "Атмосфера клуба «Огненный Шар» — фотография 4",
+    "version": "41ab22ad9ec1"
+  },
+  {
+    "base": "assets/images/gallery/club-05",
+    "width": 1920,
+    "height": 1280,
+    "alt": "Атмосфера клуба «Огненный Шар» — фотография 5",
+    "version": "d0feda1a944d"
+  },
+  {
+    "base": "assets/images/gallery/club-06",
+    "width": 1920,
+    "height": 1280,
+    "alt": "Атмосфера клуба «Огненный Шар» — фотография 6",
+    "version": "f86b8147138f"
+  },
+  {
+    "base": "assets/images/gallery/club-07",
+    "width": 1920,
+    "height": 1280,
+    "alt": "Атмосфера клуба «Огненный Шар» — фотография 7",
+    "version": "5ebd6cc45c99"
+  },
+  {
+    "base": "assets/images/gallery/club-08",
+    "width": 1920,
+    "height": 1428,
+    "alt": "Атмосфера клуба «Огненный Шар» — фотография 8",
+    "version": "c8078256a58a"
+  },
+  {
+    "base": "assets/images/gallery/club-09",
+    "width": 1920,
+    "height": 1280,
+    "alt": "Атмосфера клуба «Огненный Шар» — фотография 9",
+    "version": "eebd3091fd1e"
+  },
+  {
+    "base": "assets/images/gallery/club-10",
+    "width": 1920,
+    "height": 1280,
+    "alt": "Атмосфера клуба «Огненный Шар» — фотография 10",
+    "version": "089ea9406760"
+  },
+  {
+    "base": "assets/images/gallery/club-11",
+    "width": 1920,
+    "height": 1280,
+    "alt": "Атмосфера клуба «Огненный Шар» — фотография 11",
+    "version": "c8f1187ddf60"
+  },
+  {
+    "base": "assets/images/gallery/club-12",
+    "width": 1920,
+    "height": 1280,
+    "alt": "Атмосфера клуба «Огненный Шар» — фотография 12",
+    "version": "c0ca2e4a9918"
+  },
+  {
+    "base": "assets/images/gallery/club-13",
+    "width": 1280,
+    "height": 1920,
+    "alt": "Атмосфера клуба «Огненный Шар» — фотография 13",
+    "version": "cbd46c97e9a4"
+  }
+]
